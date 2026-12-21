@@ -438,6 +438,7 @@ Visit our site for more info.
 **GET** `/api/billing/packages` — **публичный** эндпоинт (авторизация не требуется).
 
 **Ответ (200 OK):**
+```json
 {
   "free": {
     "name": "Free",

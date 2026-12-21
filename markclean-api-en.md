@@ -527,9 +527,6 @@ When `no_filter: true`:
     }
   ]
 }
-
-```
-
 ```
 
 | Field | Description |
