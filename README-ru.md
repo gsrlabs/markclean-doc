@@ -1,4 +1,4 @@
-# MarkClean
+# MarkClean | [EN](README.md) 
 
 **MarkClean превращает любую веб-страницу в чистый Markdown — созданный для LLM, RAG-пайплайнов и документации.**
 
