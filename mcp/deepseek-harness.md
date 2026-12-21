@@ -62,7 +62,7 @@ Open the Cordis patch file for your DSH profile:
 
 ```bash
 mkdir -p ~/.dsh/profiles/web
-hx ~/.dsh/profiles/web/cordis.patch.yml
+nano ~/.dsh/profiles/web/cordis.patch.yml
 ```
 
 If you use a different profile, replace `web` with its name.
