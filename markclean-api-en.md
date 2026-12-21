@@ -44,12 +44,19 @@ The MarkClean API allows you to programmatically convert web pages into clean Ma
 
 ### Getting an API Key
 
-An API key can be created **only** through the web interface (session authentication required).
+API keys are managed **exclusively through the web interface** at [/api-keys](https://markclean.online/api-keys) (session authentication required). They cannot be created, named, or managed programmatically via the REST API.
+
+**Key facts:**
+
+- **1 active key per account** — you can only have one key at a time.
+- **Raw secret shown once** — the `mk_live_...` value is displayed only at creation and never again.
+- **Rotation** — to rotate, delete the existing key in the UI and generate a new one.
+- **Lost key?** — it cannot be recovered; only a new key can be created.
 
 #### Steps:
 
 1. Log in to your account on [markclean.online](https://markclean.online)
-2. Navigate to the **API Keys** page (or open `/api-keys`)
+2. Navigate to the **API Keys** page ([/api-keys](https://markclean.online/api-keys))
 3. Click **"Generate Key"**
 4. **⚠️ IMPORTANT:** Save the key immediately — it will be shown **only once!**
 
@@ -65,72 +72,65 @@ mk_live_Xk9mP2vQ7rT4wL8nZ3sY6tB1cD5fG0hJ
 
 > 🔒 **Security:** Only the SHA-256 hash of the key is stored in the database. If you lose the key — it cannot be recovered, only a new one can be created.
 
-### Managing API Keys
+<details>
+<summary>Internal session-only API reference (click to expand)</summary>
 
-Managing API keys is **session-only** (web interface). API keys cannot be managed via the API.
+These endpoints require **session authentication** (cookie `session_id`) and are used exclusively by the web UI. They are not intended for programmatic access.
 
-#### Creating a Key
+**POST** `https://markclean.online/api/keys` — create a key
 
-**POST** `/api/keys`
+Request body is optional. If omitted or empty, the name defaults to `"Default Key"`.
 
-**Request:**
-```json
-{
-  "name": "My Key"
-}
-```
-`name` is optional (max. 50 characters). If not specified, `"Default Key"` is used.
-
-**Response (201 Created):**
+Response (201 Created):
 ```json
 {
   "id": "27c1e865-a77e-4d99-87d0-1179aef2a3e6",
-  "name": "My Key",
+  "name": "Default Key",
   "api_key": "mk_live_Xk9mP2vQ7rT4wL8nZ3sY6tB1cD5fG0hJ",
   "warning": "Save this key now. It will not be shown again."
 }
 ```
 
-> ⭐ The raw key is returned **only in this response**. No one will ever show it again.
-
-**Errors:**
-- `409 Conflict` + `key_already_exists` — a key already exists (a user has only 1 key)
+Errors:
+- `409 Conflict` + `key_already_exists` — `"You already have an API key. Delete it first to create a new one."`
 - `500 Internal Server Error` + `internal_error`
 
-#### Getting Key Metadata
+---
 
-**GET** `/api/keys`
+**GET** `https://markclean.online/api/keys` — get key metadata
 
-**Response (200 OK):**
+Response (200 OK):
 ```json
 {
   "id": "27c1e865-a77e-4d99-87d0-1179aef2a3e6",
-  "name": "My Key",
+  "name": "Default Key",
   "key_prefix": "mk_live_a1b2c3d4",
-  "last_used_at": "2026-09-27 10:30:00",
+  "last_used_at": "2026-09-27T10:30:00Z",
   "is_active": true,
-  "created_at": "2026-09-27 09:00:00"
+  "created_at": "2026-09-27T09:00:00Z"
 }
 ```
 
-**Errors:**
+Errors:
 - `404 Not Found` + `key_not_found` — the user has no key
 
-#### Deleting a Key
+---
 
-**DELETE** `/api/keys/:key_id`
+**DELETE** `https://markclean.online/api/keys/:key_id` — delete a key
 
-**Response (200 OK):**
+Response (200 OK):
 ```json
 {
   "message": "API key deleted successfully"
 }
 ```
 
-**Errors:**
+Errors:
 - `400 Bad Request` + `invalid_key_id` — invalid UUID
 - `404 Not Found` + `key_not_found` — key not found
 - `500 Internal Server Error` + `internal_error`
+
+</details>
 
 ### MCP (Model Context Protocol)
 
