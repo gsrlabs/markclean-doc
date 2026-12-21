@@ -1,4 +1,4 @@
-# 📖 MarkClean API documentation
+# MarkClean API documentation
 
 > **API Version:** `v1`  
 > **Base URL:** `https://markclean.online/api`  
@@ -7,24 +7,24 @@
 
 ---
 
-## 📑 Table of Contents
+## Table of Contents
 
-1. [Overview](<#🔍 Overview>)
-2. [API Keys & MCP](<#🔑 API Keys & MCP>)
-3. [Authentication](<#🛡️ Authentication>)
-4. [Converting URL to Markdown](<#🔄 Converting URL to Markdown>)
-5. [Conversion History](<#📚 Conversion History>)
-6. [Conversion Options](<#🎛️ Conversion Options>)
-7. [Billing: Credit Packs & Subscriptions](<#💳 Billing: Credit Packs & Subscriptions>)
-8. [Balance Check](<#📊 Balance Check>)
-9. [Error Handling](<#⚠️ Error Handling>)
-10. [Quotas, Limits & Caching](<#📊 Quotas, Limits & Caching>)
-11. [Code Examples](<#💻 Code Examples>)
-12. [FAQ](<#❓ FAQ>)
+1. [Overview](#overview)
+2. [API Keys & MCP](#api-keys--mcp)
+3. [Authentication](#authentication)
+4. [Converting URL to Markdown](#converting-url-to-markdown)
+5. [Conversion History](#conversion-history)
+6. [Conversion Options](#conversion-options)
+7. [Billing: Credit Packs & Subscriptions](#billing-credit-packs--subscriptions)
+8. [Balance Check](#balance-check)
+9. [Error Handling](#error-handling)
+10. [Quotas, Limits & Caching](#quotas-limits--caching)
+11. [Code Examples](#code-examples)
+12. [FAQ](#faq)
 
 ---
 
-## 🔍 Overview
+## Overview
 
 The MarkClean API allows you to programmatically convert web pages into clean Markdown, optimized for LLMs, RAG systems, and documentation.
 
@@ -40,7 +40,7 @@ The MarkClean API allows you to programmatically convert web pages into clean Ma
 
 ---
 
-## 🔑 API Keys & MCP
+## API Keys & MCP
 
 ### Getting an API Key
 
@@ -171,7 +171,7 @@ For detailed step-by-step instructions on connecting MarkClean to specific AI cl
 
 ---
 
-## 🛡️ Authentication
+## Authentication
 
 The API supports two independent authentication methods:
 
@@ -204,7 +204,7 @@ For the web interface and protected endpoints (API keys, billing, history, profi
 
 ---
 
-## 🔄 Converting URL to Markdown
+## Converting URL to Markdown
 
 The main API endpoint. Available to **anonymous users** and **users with an API key**.
 
@@ -283,7 +283,7 @@ curl -X POST https://markclean.online/api/convert \
 
 ---
 
-## 📚 Conversion History
+## Conversion History
 
 Retrieve the list of all conversions for the current user with pagination.
 
@@ -336,7 +336,7 @@ X-API-Key: mk_live_YOUR_KEY_HERE
 
 ---
 
-## 🎛️ Conversion Options
+## Conversion Options
 
 ### `include_title: true`
 
@@ -431,7 +431,7 @@ When `no_filter: true`:
 
 ---
 
-## 💳 Billing: Credit Packs & Subscriptions
+## Billing: Credit Packs & Subscriptions
 
 ### Getting Available Packages
 
@@ -575,7 +575,7 @@ When `no_filter: true`:
 
 ---
 
-## 📊 Balance Check
+## Balance Check
 
 ### Getting Credits & Subscription Balance
 
@@ -620,7 +620,7 @@ When `no_filter: true`:
 
 ---
 
-## ⚠️ Error Handling
+## Error Handling
 
 All errors are returned in a unified format:
 
@@ -677,7 +677,7 @@ HTTP/1.1 401 Unauthorized
 
 ---
 
-## 📊 Quotas, Limits & Caching
+## Quotas, Limits & Caching
 
 ### Credit System
 
@@ -723,7 +723,7 @@ To check your credit balance, use:
 
 ---
 
-## 💻 Code Examples
+## Code Examples
 
 ### Python (requests)
 
@@ -985,7 +985,7 @@ curl -X GET "https://markclean.online/api/billing/packages"
 
 ---
 
-## ❓ FAQ
+## FAQ
 
 ### 🔐 Is it safe to pass an API key?
 
@@ -1066,9 +1066,9 @@ This is for fairness: you paid for the credits — you use them.
 
 ---
 
-## 📞 Support
+## Support
 
 - 📧 **Email:** [support@markclean.online]()
 - 📧 **Email:** gnutenko.s.r@gmail.com
 - 💬 **Telegram:** [@Slayder12](https://t.me/Slayder12)
-- 📝 **Changelog:** [markclean-doc/changelog.md](https://gitea.gsrhost.ru/gsr/markclean-doc/src/branch/main/changelog.md)
+- 📝 **Changelog:** [markclean-doc/changelog.md](https://github.com/gsrlabs/markclean-doc/blob/main/changelog.md)

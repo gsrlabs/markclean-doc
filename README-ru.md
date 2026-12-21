@@ -114,7 +114,7 @@ Auth:       Authorization: Bearer YOUR_API_KEY
 Tool:       convert_url_to_markdown
 ```
 
-📖 **Руководства по настройке:** [DeepSeek Harness](docs/mcp/deepseek-harness.md) · [Claude Desktop](docs/mcp/claude-desktop.md) · [Cursor](docs/mcp/cursor.md) · [OpenCode](docs/mcp/opencode.md)
+📖 **Руководства по настройке:** [DeepSeek Harness](mcp/deepseek-harness.md) · [Claude Desktop](mcp/claude-desktop.md) · [Cursor](mcp/cursor.md) · [OpenCode](mcp/opencode.md)
 
 ---
 
@@ -122,10 +122,10 @@ Tool:       convert_url_to_markdown
 
 | Документ | Описание |
 |---|---|
-| [API-документация (RU)](https://github.com/gsrlabs/markclean-doc/blob/main/markclean-api-ru.md) | Полная документация по REST API: эндпоинты, параметры, ошибки, примеры |
-| [API documentation (EN)](https://github.com/gsrlabs/markclean-doc/blob/main/markclean-api-en.md) | Full REST API reference in English |
-| [MCP guide (RU)](docs/mcp/README-ru.md) | Руководство по подключению MarkClean к AI-клиентам через MCP |
-| [MCP guide (EN)](docs/mcp/README.md) | Connect MarkClean to AI clients via MCP |
+| [API-документация (RU)](markclean-api-ru.md) | Полная документация по REST API: эндпоинты, параметры, ошибки, примеры |
+| [API documentation (EN)](markclean-api-en.md) | Full REST API reference in English |
+| [MCP guide (RU)](mcp/README-ru.md) | Руководство по подключению MarkClean к AI-клиентам через MCP |
+| [MCP guide (EN)](mcp/README.md) | Connect MarkClean to AI clients via MCP |
 | [Changelog](changelog.md) | История версий и примечания к релизам |
 
 ---
